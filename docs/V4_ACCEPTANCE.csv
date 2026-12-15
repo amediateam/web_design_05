@@ -16,3 +16,6 @@ V4-14 deployment,NOT_RUN,not authorized
 V4-15 inline shader search,PASS,141 script references and 29 unique hashes; no direct GLSL strings
 V4-16 viewport audit,PASS,49478404559 24 paired comparisons zero acquisition failures
 V4-17 shader program replay,PENDING,exact digest matching and active uniform comparison added
+V4-18 post-token comparison,PASS,49478617604 24 additional pairs; mismatch remains and visual gate HOLD
+V4-19 V4 unit build smoke,PASS,49478617604 15 unit tests 25 HTTP checks
+V4-20 latest runtime,PENDING,49478986847 build and typecheck passed; browser job in progress
