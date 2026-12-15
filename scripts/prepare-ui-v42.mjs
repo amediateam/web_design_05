@@ -114,12 +114,12 @@ if(shapeRow&&shapeRow.sha256==="ef446eb7f13c97f235e7d2b6499f1224737ee26161fbd165
  function walk(n){
   if(ts.isVariableDeclaration(n)&&n.getStart(sf)>83730&&n.getStart(sf)<85227&&ts.isIdentifier(n.name)&&["l","u"].includes(n.name.text)&&n.initializer){
    diagnostics.push({name:n.name.text,offset:n.getStart(sf),source:n.initializer.getText(sf).slice(0,240)});
-   const values=literals(n.initializer);if(values?.length&&values.every(x=>x!==null&&/^[a-z0-9-]+$/i.test(x)))arrays[n.name.text]=values;
+   const values=literals(n.initializer);if(values?.length&&values.every(x=>x!==null&&/^[a-z0-9-]*$/i.test(x)))arrays[n.name.text]=values;
   }
   ts.forEachChild(n,walk);
  }
  walk(sf);console.log("V42_PALETTE_AST "+JSON.stringify({diagnostics,near:sf.text.slice(85150,85227)}));
- if(arrays.l?.length&&arrays.u?.length)shapePalette={families:arrays.l,levels:arrays.u};
+ if(JSON.stringify(arrays.l)===JSON.stringify(["lavender","mint","sky","coral","yellow"])&&JSON.stringify(arrays.u)===JSON.stringify(["-light","","-dark"]))shapePalette={families:arrays.l,levels:arrays.u};
 }
 if(pages["/"])pages["/"].shapePalette=shapePalette;
 console.log("V42_SHAPE_PALETTE "+JSON.stringify(shapePalette));

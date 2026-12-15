@@ -1,0 +1,21 @@
+gate,status,evidence
+V42-01 V41 baseline,PASS,49481533096 all jobs
+V42-02 Expanded 35-module AST,PASS,49482228263 contracts 66/66 imports 0 parse errors
+V42-03 Exact GLSL transform,PASS,49482228263 shader 2/2 runtime digests
+V42-04 Uniform readback,PASS,49482228263 shader 75/75
+V42-05 Initial GPU frame replay,PASS,49482714778 shader 90001/90001 pixels with 1x1 texture only
+V42-06 Full texture processing and Paper UI,HOLD,Nontrivial texture and UI integration unverified
+V42-07 Local DOM fixture reconstruction,PASS,49482228263 build 21 routes 5460 nodes 550 SVG 22 media
+V42-08 HTTP and browser smoke,PASS,49483213033 build 25 HTTP and 8 browser checks
+V42-09 Full-page diff measurement,PASS,49482228263 build 16 pairs measured
+V42-10 Full visual parity,HOLD,0.45–27.66 percent mismatch initial fixture mode
+V42-11 Matter deterministic spawn/recycle,PASS,49483000603 contracts 48/48
+V42-12 Actual Matter scene lifecycle,PENDING,Latest integration CI required
+V42-13 Canvas Loupe and PickerStill integration,PENDING,Implementation present browser acceptance pending
+V42-14 Full Loupe DOM rasterization and selection,HOLD,DOM and glyph branches unimplemented
+V42-15 GSAP Hero and FAQ integration,PARTIAL,Source contracts and build passed full runtime parity unverified
+V42-16 Lenis lifecycle,PARTIAL,Observed constructor options integrated full parity unverified
+V42-17 DocsSelect and BuyGroup adapter,PASS,49483213033 browser 15 options 3 tiers and events
+V42-18 Original Base UI Menu PriceMark HeroMark,HOLD,Structural representation only or native adapter
+V42-19 Checkout and public deployment,NOT_RUN,Explicitly excluded
+V42-20 Latest full regression,PENDING,Inspect implementation CI before acceptance
