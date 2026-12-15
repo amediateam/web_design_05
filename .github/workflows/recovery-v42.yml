@@ -51,6 +51,7 @@ jobs:
       - run: node scripts/extract-glsl-v41.mjs
       - run: node scripts/uniform-oracle-v41.mjs
       - run: node scripts/gpu-v42.mjs
+      - run: node scripts/paper-frame-replay-v42.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,6 +59,7 @@ jobs:
           path: |
             .recovery/v41-*.json
             .recovery/v42-gpu.json
+            .recovery/v42-paper-frame.json
             .recovery/v4-paper-oracle.json
           include-hidden-files: true
   build:
