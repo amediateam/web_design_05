@@ -1,9 +1,9 @@
 """Read-only public production discovery. No credentials, no external-host crawling."""
-import hashlib, json, re, urllib.request, urllib.error
+import argparse, base64, hashlib, json, re, urllib.request, urllib.error
 from collections import deque
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urldefrag
+from urllib.parse import urljoin, urlsplit, urldefrag, unquote_to_bytes
 
 ORIGIN = "https://dabbit.app"
 MAX_BYTES = 12 * 1024 * 1024
@@ -29,7 +29,19 @@ class Links(HTMLParser):
             self.links.append((a["href"],"asset"))
         if tag == "a" and a.get("href"):
             self.links.append((a["href"],"route"))
-def discover():
+def map_metadata(data):
+    try:
+        m=json.loads(data)
+        valid=isinstance(m,dict) and m.get("version")==3 and ((isinstance(m.get("sources"),list) and isinstance(m.get("mappings"),str)) or isinstance(m.get("sections"),list))
+        result={"valid_map":valid}
+        if valid:
+            result["source_count"]=len(m.get("sources",[]))
+            result["embedded_source_count"]=sum(isinstance(v,str) for v in (m.get("sourcesContent") or []))
+        return result
+    except (ValueError,TypeError): return {"valid_map":False}
+def discover(save_raw=False):
+    raw_dir=Path(".recovery/raw")
+    if save_raw: raw_dir.mkdir(parents=True,exist_ok=True)
     seeds = [("/", "route"),("/docs","route"),("/changelog","route"),("/privacy","route"),("/terms","route"),("/refunds","route"),("/support","route"),("/renew","route"),("/robots.txt","probe"),("/sitemap.xml","probe"),("/.vite/manifest.json","manifest"),("/manifest.json","manifest"),("/asset-manifest.json","manifest"),("/index.html","probe")]
     q = deque(); seen = set(); rows = []; edges = []
     def add(base, ref, kind):
@@ -47,14 +59,12 @@ def discover():
                 data=r.read(MAX_BYTES+1); final=r.geturl(); ct=r.headers.get("Content-Type",""); row.update(status=r.status,final_url=final,content_type=ct)
                 if len(data)>MAX_BYTES: row["error"]="size limit"; continue
                 row.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                if save_raw:
+                    name=row["sha256"]+".bin"
+                    (raw_dir/name).write_bytes(data); row["local_raw_file"]=name
                 s=data.decode("utf-8",errors="replace"); path=urlsplit(final).path
                 if kind=="map" or path.endswith(".map"):
-                    try:
-                        m=json.loads(s); valid=isinstance(m,dict) and m.get("version")==3 and ((isinstance(m.get("sources"),list) and isinstance(m.get("mappings"),str)) or isinstance(m.get("sections"),list))
-                        row["valid_map"]=valid
-                        if valid:
-                            row["source_count"]=len(m.get("sources",[])); row["embedded_source_count"]=sum(isinstance(v,str) for v in (m.get("sourcesContent") or []))
-                    except (ValueError,TypeError): row["valid_map"]=False
+                    row.update(map_metadata(data))
                     continue
                 if "text/html" in ct:
                     p=Links();p.feed(s)
@@ -65,7 +75,13 @@ def discover():
                     for key in ("SourceMap","X-SourceMap"):
                         if r.headers.get(key): add(final,r.headers[key],"map")
                     for ref in re.findall(r"sourceMappingURL\s*=\s*([^\s*]+)",s):
-                        if ref.startswith("data:"): row["inline_map_candidate"]=True
+                        if ref.startswith("data:"):
+                            row["inline_map_candidate"]=True
+                            try:
+                                meta,payload=ref.split(",",1)
+                                decoded=base64.b64decode(payload,validate=True) if ";base64" in meta else unquote_to_bytes(payload)
+                                row["inline_map"]=map_metadata(decoded)
+                            except (ValueError,TypeError): row["inline_map"]={"valid_map":False}
                         else: add(final,ref,"map")
                     add(final,path+".map","map")
                     if path.endswith((".js",".mjs")):
@@ -82,9 +98,12 @@ def discover():
                     except (ValueError,TypeError): pass
         except urllib.error.HTTPError as e: row.update(status=e.code,error=str(e.reason))
         except Exception as e: row["error"]=type(e).__name__+": "+str(e)
-    report={"origin":ORIGIN,"resources":rows,"edges":edges,"remaining_queue":len(q),"valid_map_count":sum(r.get("valid_map",False) for r in rows),"limitations":["static HTML and import heuristic only","no runtime capture","inline map candidates not decoded","raw upstream bytes not published"]}
+    report={"origin":ORIGIN,"resources":rows,"edges":edges,"remaining_queue":len(q),"valid_map_count":sum(r.get("valid_map",False) for r in rows),"limitations":["static HTML and import heuristic only","no runtime capture","raw upstream bytes not published"]}
     target=Path(".recovery");target.mkdir(exist_ok=True)
     (target/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     print(json.dumps({"resources":len(rows),"http_200":sum(r.get("status")==200 for r in rows),"valid_maps":report["valid_map_count"],"remaining":len(q)}))
     for r in rows: print(r.get("status","ERROR"),r["kind"],r["url"],r.get("bytes",""),"valid_map="+str(r.get("valid_map","n/a")))
-if __name__=="__main__":discover()
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--save-raw",action="store_true",help="Keep public response bytes locally under ignored .recovery/raw")
+    discover(parser.parse_args().save_raw)
