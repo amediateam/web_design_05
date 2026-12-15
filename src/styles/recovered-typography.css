@@ -1,0 +1,4 @@
+/* Measured V4 original root typography; scoped to homepage for headings. */
+body{font-family:var(--recovered-font-sans);font-size:16px;line-height:24px;font-weight:400}
+main:has([data-hero]) h1{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.75px}
+main:has([data-hero]) h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:normal}
