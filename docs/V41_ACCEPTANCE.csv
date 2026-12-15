@@ -2,7 +2,7 @@ gate,status,evidence
 V41-01 V4 CSS color,PASS,49478986847 19/19
 V41-02 V4 paper compile replay,PASS,49478986847 two exact digests 25 uniforms 1 attribute
 V41-03 HeroMark runtime source,PASS,49478986847 original stack
-V41-04 direct GLSL source and trace,PARTIAL,49480703965 exact runtime source and static literals found; literal transform pending
+V41-04 direct GLSL source and trace,PASS,49482228263 precision mediump to highp matches both runtime SHA256 digests
 V41-05 Loupe helper contracts,PASS,49481288133 96/96 controlled helper comparisons
 V41-06 Picker waypoint math,PASS,49481288133 54/54 with controlled easing; exact GSAP easing separate
 V41-07 Lenis math,PASS,49481288133 14/14 clamp and exponential helper comparisons
