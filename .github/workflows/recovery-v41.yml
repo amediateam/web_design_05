@@ -23,6 +23,7 @@ jobs:
       - run: node scripts/exact-options-v41.mjs
       - run: node scripts/expanded-discovery-v41.mjs
       - run: npx tsx scripts/engine-oracle-v41.ts
+      - run: npx tsx scripts/motion-oracle-v41.ts
       - run: npx tsx scripts/pick-oracle-v3.ts
       - run: npx tsx scripts/shapes-oracle-v4.ts
       - uses: actions/upload-artifact@v4
@@ -44,9 +45,9 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node scripts/heromark-v41.mjs
-      - run: node scripts/extract-glsl-v41.mjs --save-source
+      - run: node scripts/paper-oracle-v4.mjs --save-source
+      - run: node scripts/extract-glsl-v41.mjs
       - run: node scripts/uniform-oracle-v41.mjs
-      - run: node scripts/paper-oracle-v4.mjs
       - run: node scripts/css-color-oracle-v4.mjs
       - uses: actions/upload-artifact@v4
         if: always()

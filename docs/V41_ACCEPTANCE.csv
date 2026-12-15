@@ -12,7 +12,10 @@ V41-10 complete Picker and Loupe,HOLD,isolated helpers only
 V41-11 GSAP timelines,HOLD,option records only
 V41-12 complete Lenis,HOLD,math and observed multipliers only
 V41-13 complete shader rendering,HOLD,uniform and texture trace pending
-V41-14 full page audit,PENDING,49480703965 build job
-V41-15 selected typography,PENDING,eight local profiles added
+V41-14 full page audit,PASS,49480703965 16 full-page pairs; mismatch 41.53 to 94.36 percent
+V41-15 selected typography,PASS,49480954286 88 checks across 8 local profiles compared with V4 observed values
 V41-16 full visual parity,HOLD,preview not original content
 V41-17 deployment,NOT_RUN,not authorized
+
+V41-18 expanded module audit,PASS,49481169399 14 new verified modules plus 21 baseline and 24 island records
+V41-19 exact Hero and Lenis math,PENDING,digest locked timeline and easing oracle added
