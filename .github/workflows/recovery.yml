@@ -1,4 +1,4 @@
-name: Recovery V3 engines and evidence
+name: Recovery V4 original parity and visual evidence
 on:
   push:
     branches: [recovery/production-audit]
@@ -24,14 +24,16 @@ jobs:
       - run: node scripts/scope-v3.mjs
       - run: node scripts/contract-v3.mjs
       - run: npx tsx scripts/pick-oracle-v3.ts
+      - run: node scripts/static-v4.mjs
       - uses: actions/upload-artifact@v4
         with:
-          name: v3-evidence
+          name: v4-evidence
           path: |
             .recovery/report.json
             .recovery/bundle-ast.json
             .recovery/v2-*.json
             .recovery/v3-*.json
+            .recovery/v4-*.json
           if-no-files-found: error
           include-hidden-files: true
   build:
@@ -55,13 +57,15 @@ jobs:
           node scripts/runtime-v2.mjs
           node scripts/runtime-v3.mjs
           node scripts/probe-original-v3.mjs
+          node scripts/visual-v4.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v3-runtime
+          name: v4-runtime
           path: |
             .recovery/runtime-v2.json
             .recovery/v3-original.json
             .recovery/v3-local.json
+            .recovery/v4-*.json
           if-no-files-found: warn
           include-hidden-files: true

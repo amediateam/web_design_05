@@ -1,0 +1,3 @@
+# DABBIT RECOVERY V4.0
+Status PARTIAL. V3 baseline adad1aa, both requested CI runs successful. 13 unit tests, 8/8 Pick DOM/CSS oracle cases, 25 HTTP checks, 6 local browser profiles. Pick subscriber behavior remains HOLD.
+V4 static evidence: digest locks for Shapes, PickerStill, Loupe, BaseLayout and GSAP; inventory Math calls, shader candidates, GL calls, timeline options, CSS variables, font-face and SVG structure. Browser: matched original/local viewport screenshots, computed geometry, typography, CSS tokens, WebGL shader hashes and compile/link observations, 6 profiles × 4 routes. Pixel diff reports mismatch, not pass; no screenshots or original shader source published. Original algorithms not replaced by guesses. No deployment. Results pending actual CI.

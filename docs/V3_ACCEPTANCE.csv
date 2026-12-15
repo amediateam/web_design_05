@@ -10,9 +10,9 @@ V3-08 original GSAP and Lenis,HOLD,FAQ timings observed exact timeline not prove
 V3-09 theme contract,PARTIAL,localStorage and event plus V2 browser checks
 V3-10 independent preview units,PASS,7b042b7 npm test step success
 V3-11 independent preview build,PASS,7b042b7 build and typecheck steps success
-V3-12 browser and integration,PENDING,49477329103 runtime in progress
+V3-12 browser and integration,PASS,49477696927 four theme FAQ and two canvas profiles
 V3-13 original visual parity,HOLD,independent preview
 V3-14 deployment,NOT_RUN,not authorized
 V3-15 original canvas observations,PASS,49477142391 two original profiles 2d and webgl2 context calls
-V3-16 pick DOM contract,PENDING,8 case digest locked oracle added latest revision
+V3-16 pick DOM contract,PASS,49477696927 eight digest locked DOM CSS cases only
 V3-17 export contract inventory,PASS,49477479092 8 modules 36 candidates
