@@ -13,3 +13,6 @@ V3-11 independent preview build,PASS,7b042b7 build and typecheck steps success
 V3-12 browser and integration,PENDING,49477329103 runtime in progress
 V3-13 original visual parity,HOLD,independent preview
 V3-14 deployment,NOT_RUN,not authorized
+V3-15 original canvas observations,PASS,49477142391 two original profiles 2d and webgl2 context calls
+V3-16 pick DOM contract,PENDING,8 case digest locked oracle added latest revision
+V3-17 export contract inventory,PASS,49477479092 8 modules 36 candidates
