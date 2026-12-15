@@ -1,7 +1,5 @@
 name: Recovery V4 original parity and visual evidence
 on:
-  push:
-    branches: [recovery/production-audit]
   workflow_dispatch:
 permissions:
   contents: read
