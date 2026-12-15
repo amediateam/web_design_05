@@ -29,6 +29,15 @@ jobs:
           npx --yes create-next-app@latest "$RUNNER_TEMP/dabbit-reference" --ts --tailwind --app --src-dir --use-npm --yes --skip-install --disable-git
           cat "$RUNNER_TEMP/dabbit-reference/package.json"
       - run: npm install --no-audit --no-fund
+      - name: Public bundle AST inventory
+        run: |
+          python3 scripts/discover.py --save-raw
+          node scripts/analyze-bundles.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-ast-evidence
+          path: .recovery/bundle-ast.json
+          if-no-files-found: error
       - run: npm run build
       - run: npm run typecheck
       - name: Route smoke
