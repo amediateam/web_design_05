@@ -12,3 +12,6 @@ Home: root sections hero, features (8 cards), figma (3 cards), details, pricing,
 Original native functionality, licensing, network contracts, full source transcription, original media permissions, visual parity and animation parity remain HOLD. No public deployment. Original source bytes not committed. Runtime comparison script restricts original interactions to theme and FAQ.
 ## Next
 See v2-evidence and v2-runtime CI artifacts. Latest commit requires successful tests; do not infer PASS from earlier commit.
+
+## Evidence rerun and route correction
+Run 49476670394 evidence job 152309820003 SUCCESS, artifact https://github.com/amediateam/web_design_05/actions/runs/49476670394/artifacts/16848962692 (398347 bytes). Counts reproduced exactly. /docs -> /docs/getting-started; /renew -> /docs/updates verified final URLs. 21 distinct final HTML routes and two aliases, superseding V1 route count. Local temporary redirect preserves destination, not asserted original redirect status. Local route smoke updated. Build and typecheck passed for 0216ebe; browser test and new route revision require their own acceptance.

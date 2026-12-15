@@ -1,0 +1,15 @@
+gate,status,evidence
+V2-01 AST parse,PASS,49476670394 evidence 21 modules 0 parse errors
+V2-02 import resolution,PASS,21 of 21 static import edges
+V2-03 candidate symbol resolution,PARTIAL,1803 of 5048 call sites
+V2-04 DOM and CSS inventory,PASS,21 final routes 6559 nodes 752 rules
+V2-05 static media response verification,PASS,30 of 30 candidates
+V2-06 font and audio asset coverage,HOLD,no independently verified font or audio files
+V2-07 original exact source,HOLD,no valid maps
+V2-08 original picker shapes loupe,HOLD,inventory only
+V2-09 original theme and FAQ parity,HOLD,partial behavior adapters and pending runtime tests
+V2-10 complete CSS and visual parity,HOLD,independent preview
+V2-11 checkout and native integration,HOLD,no live calls or licensing tests
+V2-12 full source transcription,HOLD,not claimed
+V2-13 public deployment,NOT_RUN,not authorized
+V2-14 latest revision build and runtime,PENDING,latest route correction needs CI
