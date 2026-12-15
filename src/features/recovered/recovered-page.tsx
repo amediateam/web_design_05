@@ -24,4 +24,4 @@ function node(n:FixtureNode,key:string,island?:IslandData):ReactNode{
  if(n.tag==="button"&&island?.props&&(island.name==="DocsSelect"||island.name==="BuyGroup")&&["Documentation page","How many Macs"].includes(String(props["aria-label"])))return <RecoveredSelectTrigger key={key} island={island}>{createElement("button",{...props,disabled:true,tabIndex:-1,"aria-hidden":true},...children)}</RecoveredSelectTrigger>;
  return createElement(n.tag,props,...children);
 }
-export default function RecoveredPage({fixture}:{fixture:PageFixture}){return <><div data-recovered-page={fixture.route} className={fixture.bodyAttrs.class}>{fixture.tree.map((n,i)=>node(n,String(i)))}</div><RecoveredInteractions/></>;}
+export default function RecoveredPage({fixture}:{fixture:PageFixture}){return <><div data-recovered-page={fixture.route} className={fixture.bodyAttrs.class}>{fixture.tree.map((n,i)=>node(n,String(i)))}</div><RecoveredInteractions shapePalette={fixture.shapePalette??null}/></>;}

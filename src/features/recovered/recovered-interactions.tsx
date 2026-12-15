@@ -5,7 +5,9 @@ import Lenis from "lenis";
 import {useTheme} from "@/hooks/use-theme";
 import {buildHeroTimeline,heroTimelineDefaults,type HeroTimeline} from "@/features/animation/original-motion";
 import {attachRecoveredFaq} from "@/features/faq/recovered-faq";
-export default function RecoveredInteractions(){
+import type {ShapePalette} from "./fixture";
+import {mountRecoveredScenes} from "@/features/picker/engine/mount-recovered-scenes";
+export default function RecoveredInteractions({shapePalette}:{shapePalette:ShapePalette|null}){
  const {toggle}=useTheme();
  useEffect(()=>{const root=document.querySelector("[data-recovered-page]");if(!root)return;
  const click=(e:Event)=>{const target=e.target instanceof Element?e.target.closest("[data-theme-toggle]"):null;if(target){e.preventDefault();toggle();}};
@@ -15,6 +17,7 @@ export default function RecoveredInteractions(){
  const page=document.querySelector("[data-recovered-page]");if(!page)return;
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)"),hero=page.querySelector("[data-hero]");
  const faqCleanup=attachRecoveredFaq(page,gsap,reduce);
+ const sceneCleanup=shapePalette?mountRecoveredScenes(page,shapePalette):()=>{};
  let animation:gsap.Context|undefined,scroll:Lenis|undefined;
  const setup=()=>{animation?.revert();animation=undefined;scroll?.destroy();scroll=undefined;
   if(reduce.matches)return;
@@ -23,7 +26,7 @@ export default function RecoveredInteractions(){
   if(hero)animation=gsap.context(()=>{const timeline=gsap.timeline({defaults:heroTimelineDefaults});buildHeroTimeline(timeline as unknown as HeroTimeline,name=>hero.querySelectorAll('[data-intro-item="'+name+'"]'));},hero);
  };
  setup();reduce.addEventListener("change",setup);
- return()=>{reduce.removeEventListener("change",setup);faqCleanup();animation?.revert();scroll?.destroy();};
- },[]);
+ return()=>{reduce.removeEventListener("change",setup);faqCleanup();sceneCleanup();animation?.revert();scroll?.destroy();};
+ },[shapePalette]);
  return null;
 }

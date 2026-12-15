@@ -86,6 +86,7 @@ jobs:
           node scripts/smoke-routes.mjs
           node scripts/ui-runtime-v42.mjs
           node scripts/island-runtime-v42.mjs
+          node scripts/scenes-runtime-v42.mjs
           node scripts/full-visual-v41.mjs
       - uses: actions/upload-artifact@v4
         if: always()

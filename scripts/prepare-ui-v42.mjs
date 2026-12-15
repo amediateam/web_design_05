@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import * as cheerio from "cheerio";
 import postcss from "postcss";
+import ts from "typescript";
 const root=".recovery",output=root+"/ui-v42",pub="public/recovered-v42",origin="https://dabbit.app";
 const report=JSON.parse(fs.readFileSync(root+"/report.json","utf8"));
 const hash=x=>crypto.createHash("sha256").update(x).digest("hex");
@@ -99,6 +100,22 @@ for(const task of assetTasks.values()){
  fs.writeFileSync(pub+"/"+task.name,b);assetRows.set(task.dest,{url:task.url,bytes:b.length,digest:hash(b),status:"PASS"});
  }catch(e){assetRows.set(task.dest,{url:task.url,status:"HOLD",reason:e.message});}
 }
+// Palette names and levels are source constants, not a generated approximation.
+const shapeRow=report.resources.find(r=>r.status===200&&r.final_url?.endsWith("/shapes.m0J_HT41.js"));
+let shapePalette=null;
+if(shapeRow&&shapeRow.sha256==="ef446eb7f13c97f235e7d2b6499f1224737ee26161fbd165fb6f17b59f0e9ea7"){
+ const sf=ts.createSourceFile("shapes.js",raw(shapeRow).toString("utf8"),ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
+ const arrays={};
+ for(const stmt of sf.statements)if(ts.isVariableStatement(stmt))for(const d of stmt.declarationList.declarations){
+  if(d.getStart(sf)>85227||!ts.isIdentifier(d.name)||!["l","u"].includes(d.name.text)||!d.initializer||!ts.isArrayLiteralExpression(d.initializer))continue;
+  const values=d.initializer.elements.map(x=>ts.isStringLiteralLike(x)?x.text:ts.isNumericLiteral(x)?x.text:null);
+  if(values.every(x=>x!==null&&/^[a-z0-9-]+$/i.test(x)))arrays[d.name.text]=values;
+ }
+ if(arrays.l?.length&&arrays.u?.length)shapePalette={families:arrays.l,levels:arrays.u};
+}
+if(pages["/"])pages["/"].shapePalette=shapePalette;
+console.log("V42_SHAPE_PALETTE "+JSON.stringify(shapePalette));
+
 function clean(n){if(typeof n==="string")return n;if(n.tag==="img"&&assetRows.get(n.attrs.src)?.status!=="PASS")return null;if(n.attrs.srcset){const parts=n.attrs.srcset.split(", ").filter(p=>assetRows.get(p.split(" ")[0])?.status==="PASS");if(parts.length)n.attrs.srcset=parts.join(", ");else delete n.attrs.srcset;}n.children=n.children.map(clean).filter(x=>x!==null);return n;}
 for(const p of Object.values(pages)){p.tree=p.tree.map(clean).filter(x=>x!==null);fs.writeFileSync(output+"/"+(p.route==="/"?"index":p.route.slice(1).replaceAll("/","__"))+".json",JSON.stringify(p));}
 const islandSummary=[];function inspect(n,route){if(typeof n==="string")return;if(n.island)islandSummary.push({route,name:n.island.name,client:n.island.client,validated:!!n.island.props,error:n.island.error||null});n.children.forEach(c=>inspect(c,route));}for(const p of Object.values(pages))p.tree.forEach(n=>inspect(n,p.route));
