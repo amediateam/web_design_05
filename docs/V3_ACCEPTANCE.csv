@@ -1,0 +1,15 @@
+gate,status,evidence
+V3-01 V2 baseline,PASS,49476670394 and 49476833686 successful
+V3-02 scope graph,PASS,21 modules and 24861 identifier reference candidates
+V3-03 declaration candidates,PARTIAL,23822 of 24861 references resolved
+V3-04 recursive groups,PASS,11 static SCCs identified
+V3-05 original math and shapes,HOLD,no differential oracle and no proof of equivalent algorithms
+V3-06 original picker and loupe,HOLD,static evidence only
+V3-07 original audio,HOLD,API surface known waveforms not reconstructed
+V3-08 original GSAP and Lenis,HOLD,FAQ timings observed exact timeline not proven
+V3-09 theme contract,PARTIAL,localStorage and event plus V2 browser checks
+V3-10 independent preview units,PASS,7b042b7 npm test step success
+V3-11 independent preview build,PASS,7b042b7 build and typecheck steps success
+V3-12 browser and integration,PENDING,49477329103 runtime in progress
+V3-13 original visual parity,HOLD,independent preview
+V3-14 deployment,NOT_RUN,not authorized
