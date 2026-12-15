@@ -34,7 +34,7 @@ for(const previous of [0,80,120])for(const scroll of [0,.05,50,120,200,350])for(
  const points=[{s:0,scale:1,x:0,y:10},{s:100,scale:2,x:50,y:90},{s:300,scale:.5,x:200,y:250}],h={x:22,y:33,hold};
  const smoothed=smoothPickerScroll(previous,scroll),w=pickerWaypoint(points,smoothed,x=>x*x,h)!;
  pctx.input=JSON.stringify({previous,scroll,points,h});
- const ref=JSON.parse(vm.runInContext("(()=>{const q=JSON.parse(input);u=q.previous;scrollY=q.scroll;r=q.points.map(p=>({...p,el:{x:p.x,y:p.y}}));o=q.h;calls=[];f();return JSON.stringify({u,calls},(_k,v)=>Object.is(v,-0)?"__negative_zero__":v);})()",pctx,{timeout:1000}));
+ const ref=JSON.parse(vm.runInContext("(()=>{const q=JSON.parse(input);u=q.previous;scrollY=q.scroll;r=q.points.map(p=>({...p,el:{x:p.x,y:p.y}}));o=q.h;calls=[];f();return JSON.stringify({u,calls},(_k,v)=>Object.is(v,-0)?'__negative_zero__':v);})()",pctx,{timeout:1000}));
  assert.deepEqual(JSON.parse(JSON.stringify({u:smoothed,calls:[{x:w.x,y:w.y,scale:w.scale},w.scale,{scale:w.inverseScale,y:w.labelY}]},(_k,v)=>Object.is(v,-0)?"__negative_zero__":v)),ref);counts.pickerWaypoint=(counts.pickerWaypoint||0)+1;
 }
 const lc=vm.createContext(Object.create(null),{codeGeneration:{strings:false,wasm:false}});
