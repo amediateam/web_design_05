@@ -1,0 +1,90 @@
+name: Recovery V4.2 UI and integration
+on:
+  push:
+    branches: [recovery/production-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: python3 scripts/discover.py --save-raw
+      - run: node scripts/expanded-ast-v42.mjs
+      - run: node scripts/deep-recovery.mjs
+      - run: node scripts/scope-v3.mjs
+      - run: npx tsx scripts/engine-oracle-v41.ts
+      - run: npx tsx scripts/motion-oracle-v41.ts
+      - run: npx tsx scripts/pick-oracle-v3.ts
+      - run: npx tsx scripts/shapes-oracle-v4.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v42-contracts
+          path: |
+            .recovery/v2-*.json
+            .recovery/v3-*.json
+            .recovery/v41-*.json
+          include-hidden-files: true
+  shader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/heromark-v41.mjs
+      - run: node scripts/paper-oracle-v4.mjs --save-source
+      - run: node scripts/extract-glsl-v41.mjs
+      - run: node scripts/uniform-oracle-v41.mjs
+      - run: node scripts/gpu-v42.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v42-shader
+          path: |
+            .recovery/v41-*.json
+            .recovery/v42-gpu.json
+            .recovery/v4-paper-oracle.json
+          include-hidden-files: true
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run recover:ui
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Recovered UI smoke and full visual comparison
+        run: |
+          npm run start -- --port 3000 > /tmp/dabbit-next.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
+          node scripts/smoke-routes.mjs
+          node scripts/ui-runtime-v42.mjs
+          node scripts/full-visual-v41.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v42-ui
+          path: |
+            .recovery/v42-*.json
+            .recovery/v41-full-diff.json
+            .recovery/v41-geometry.json
+          include-hidden-files: true

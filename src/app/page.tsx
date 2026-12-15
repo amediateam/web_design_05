@@ -1,9 +1,11 @@
+import {readFixture} from "@/features/recovered/fixture";
+import RecoveredPage from "@/features/recovered/recovered-page";
 import ColorPreview from "@/components/color-preview";
 import FeatureGrid from "@/features/landing/feature-grid";
 import Faq from "@/features/faq/faq";
 import {origin} from "@/config/routes";
 // Topology based on observed root landmarks; content and geometry remain HOLD.
-export default function Home(){return <>
+export default function Home(){const fixture=readFixture("/");if(fixture)return <RecoveredPage fixture={fixture}/>;return <>
 <p className="eyebrow">Recovery workspace · V3 · independent preview</p>
 <section data-hero className="recovery-section hero-preview two-column"><div><h1>Color tool web preview</h1><p>Migration scaffold, not the recovered native application or production design.</p><a href={origin}>Original website</a></div><div data-scene><ColorPreview/></div></section>
 <FeatureGrid/>

@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "recover:ui": "python3 scripts/discover.py --save-raw && node scripts/prepare-ui-v42.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "gsap": "3.15.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

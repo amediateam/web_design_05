@@ -1,0 +1,12 @@
+import "server-only";
+import fs from "node:fs";
+import path from "node:path";
+export type FixtureNode=string|{tag:string;attrs:Record<string,string|Record<string,string>>;children:FixtureNode[]};
+export type PageFixture={route:string;sha256:string;tree:FixtureNode[];bodyAttrs:Record<string,string>;metrics:{nodes:number;svg:number;details:number;islands:number}};
+const base=path.join(process.cwd(),".recovery","ui-v42");
+export function recoveryEnabled(){return fs.existsSync(path.join(base,"index.json"));}
+export function readFixture(route:string):PageFixture|null{
+ if(!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)?)?$/.test(route))return null;
+ const file=path.join(base,(route==="/"?"index":route.slice(1).replaceAll("/","__"))+".json");
+ if(!fs.existsSync(file))return null;const data=JSON.parse(fs.readFileSync(file,"utf8")) as PageFixture;return data.route===route?data:null;
+}

@@ -1,7 +1,5 @@
 name: Recovery V4.1 gap closure
 on:
-  push:
-    branches: [recovery/production-audit]
   workflow_dispatch:
 permissions:
   contents: read

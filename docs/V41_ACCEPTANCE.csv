@@ -19,5 +19,5 @@ V41-17 deployment,NOT_RUN,not authorized
 
 V41-18 expanded module audit,PASS,49481169399 14 new verified modules plus 21 baseline and 24 island records
 V41-19 exact Hero and Lenis math,PASS,49481533096 72 Lenis math 101 GSAP easing samples and six timeline calls
-V41-20 latest implementation CI,PENDING,49481533096 running at inspection
-V41-21 original uniform readback,PENDING,independent replay script added
+V41-20 V41 implementation CI,PASS,49481533096 all three jobs successful
+V41-21 original uniform readback,PASS,49481533096 75/75 checks in three profiles

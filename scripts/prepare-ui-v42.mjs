@@ -1,0 +1,82 @@
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import * as cheerio from "cheerio";
+import postcss from "postcss";
+const root=".recovery",output=root+"/ui-v42",pub="public/recovered-v42",origin="https://dabbit.app";
+const report=JSON.parse(fs.readFileSync(root+"/report.json","utf8"));
+const hash=x=>crypto.createHash("sha256").update(x).digest("hex");
+const raw=r=>{const b=fs.readFileSync(root+"/raw/"+r.local_raw_file);if(hash(b)!==r.sha256)throw Error("source drift");return b;};
+fs.mkdirSync(output,{recursive:true});fs.mkdirSync(pub,{recursive:true});
+const tags=new Set("div span main header footer nav section article aside p h1 h2 h3 h4 h5 h6 ul ol li dl dt dd a button details summary strong b em i small code pre kbd samp blockquote hr br img picture source figure figcaption table thead tbody tfoot tr th td caption time label input select option canvas svg g path rect circle ellipse line polyline polygon defs clipPath clippath mask linearGradient lineargradient radialGradient radialgradient stop title desc use symbol text tspan".split(" "));
+const drop=new Set(["script","style","iframe","object","embed","link","meta","noscript","template","form","video","audio"]);
+const svgNames={clippath:"clipPath",lineargradient:"linearGradient",radialgradient:"radialGradient"};
+const common=new Set("class id role title alt width height loading decoding colspan rowspan scope datetime open hidden tabindex type value name disabled checked selected for aria-label aria-labelledby aria-describedby aria-hidden aria-expanded aria-controls aria-current aria-live aria-haspopup aria-pressed aria-disabled viewbox d fill stroke stroke-width stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset fill-rule clip-rule fill-opacity stroke-opacity opacity transform x y x1 x2 y1 y2 cx cy r rx ry points offset stop-color stop-opacity gradientunits gradienttransform spreadmethod preserveaspectratio clip-path mask xmlns font-size text-anchor dominant-baseline vector-effect".split(" "));
+const safePath=/^\/(?:docs(?:\/[a-z0-9-]+)?|changelog|privacy|terms|refunds|support|renew)?\/?$/;
+const assetRows=new Map(),assetTasks=new Map();
+function localAsset(ref,base){
+ try{const u=new URL(ref,base);if(u.origin!==origin||u.search||!/\.(?:png|jpe?g|webp|avif|gif|svg)$/i.test(u.pathname))return null;
+ const name=hash(u.pathname).slice(0,20)+path.extname(u.pathname).toLowerCase(),dest="/recovered-v42/"+name;
+ if(!assetTasks.has(u.pathname))assetTasks.set(u.pathname,{url:u.href,name,dest});return dest;}catch{return null;}
+}
+function link(ref,base){
+ if(ref.startsWith("#")&&/^#[\w-]+$/.test(ref))return ref;
+ try{const u=new URL(ref,base);if(u.origin===origin&&!u.search&&safePath.test(u.pathname))return u.pathname+(/^[#][\w-]+$/.test(u.hash)?u.hash:"");}catch{}
+ return null;
+}
+function styleValue(value){
+ const out={};for(const decl of value.split(";")){const i=decl.indexOf(":");if(i<1)continue;const k=decl.slice(0,i).trim(),v=decl.slice(i+1).trim();if(!/^(?:--[\w-]+|width|height|aspect-ratio|top|left|right|bottom|transform|opacity|color|background-color|grid-column|grid-row|padding|margin|font-size|line-height|display|position|border-radius|z-index)$/.test(k)||!v||v.length>180||/[<>{}]|url\s*\(|expression|@import|javascript:/i.test(v))continue;
+ out[k]=v;}return out;
+}
+function convert(n,base,metrics){
+ if(n.type==="text")return n.data;
+ if(n.type!=="tag"&&n.type!=="script"&&n.type!=="style")return null;
+ const tag=n.name;if(drop.has(tag))return null;
+ if(tag==="astro-island"||tag==="astro-slot"||tag==="astro-static-slot"){metrics.islands+=Number(tag==="astro-island");return {tag:"fragment",attrs:{},children:(n.children||[]).map(c=>convert(c,base,metrics)).filter(c=>c!==null)};}
+ if(!tags.has(tag))return {tag:"fragment",attrs:{},children:(n.children||[]).map(c=>convert(c,base,metrics)).filter(c=>c!==null)};
+ const attrs={};
+ for(const [rawKey,v] of Object.entries(n.attribs||{})){const k=rawKey.toLowerCase();if(v.length>24000||/^on/i.test(k))continue;
+ if(k==="href"||k==="xlink:href"){const val=tag==="use"?(/^#[\w:.-]+$/.test(v)?v:null):tag==="a"?link(v,base):null;if(val)attrs.href=val;else if(tag==="a")attrs["aria-disabled"]="true";continue;}
+ if(k==="src"&&tag==="img"){const val=localAsset(v,base);if(val)attrs.src=val;continue;}
+ if(k==="srcset"&&(tag==="img"||tag==="source")){const list=v.split(",").map(x=>{const [ref,descriptor]=x.trim().split(/\s+/);const val=localAsset(ref,base);return val?val+(descriptor&&/^\d+(?:\.\d+)?[wx]$/.test(descriptor)?" "+descriptor:""):"";}).filter(Boolean);if(list.length)attrs.srcset=list.join(", ");continue;}
+ if(k==="style"){attrs.style=styleValue(v);continue;}
+ if(common.has(k)||/^data-[a-z0-9-]+$/.test(k)&&v.length<300){attrs[rawKey]=v;}
+ }
+ if(tag==="button"||tag==="input"||tag==="select"){attrs.disabled="";if(tag==="button"&&("data-theme-toggle" in attrs)){delete attrs.disabled;attrs.type="button";}}
+ if(tag==="img"&&!attrs.src)return null;
+ metrics.nodes++;if(tag==="svg")metrics.svg++;if(tag==="details")metrics.details++;
+ return {tag:svgNames[tag]||tag,attrs,children:(n.children||[]).map(c=>convert(c,base,metrics)).filter(c=>c!==null)};
+}
+const seen=new Set(),pages={},counts=[];
+for(const r of report.resources.filter(r=>r.kind==="route"&&r.status===200&&r.local_raw_file&&r.content_type.includes("text/html"))){
+ const route=new URL(r.final_url).pathname;if(seen.has(route))continue;seen.add(route);
+ const $=cheerio.load(raw(r).toString("utf8")),body=$("body").get(0);if(!body)continue;
+ const metrics={nodes:0,svg:0,details:0,islands:0};
+ const tree=(body.children||[]).map(n=>convert(n,r.final_url,metrics)).filter(n=>n!==null);
+ const headings=$("main h1, main h2, main h3").map((_,n)=>({tag:n.name,length:$(n).text().trim().length})).get();
+ const bodyAttrs={};for(const k of ["class","id"])if(body.attribs[k])bodyAttrs[k]=body.attribs[k];
+ pages[route]={route,sha256:r.sha256,tree,bodyAttrs,metrics};counts.push({route,...metrics,headings,sourceNodes:$("*").length,sections:$("main section").length});
+}
+const cssFiles=report.resources.filter(r=>r.status===200&&r.local_raw_file&&new URL(r.final_url).pathname.endsWith(".css")&&!r.content_type.includes("text/html"));
+const css=[];
+for(const r of cssFiles){
+ const ast=postcss.parse(raw(r).toString("utf8"));ast.walkAtRules("import",a=>a.remove());
+ ast.walkDecls(d=>{if(/expression\s*\(|javascript:/i.test(d.value)){d.remove();return;}d.value=d.value.replace(/url\(\s*(['"]?)(.*?)\1\s*\)/gi,(_m,_q,v)=>{const a=localAsset(v,r.final_url);return a?'url("'+a+'")':"url(about:blank)";});});
+ css.push(ast.toString());
+}
+fs.writeFileSync(pub+"/design.css",css.join("\n"));
+for(const task of assetTasks.values()){
+ try{const res=await fetch(task.url,{redirect:"error",signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error("HTTP "+res.status);
+ const b=Buffer.from(await res.arrayBuffer());if(b.length>8*1024*1024)throw Error("size limit");
+ // SVG images loaded as image resources only; reject executable/external-reference constructs.
+ const type=res.headers.get("content-type")||"";if(!type.startsWith("image/"))throw Error("not image");
+ if(task.name.endsWith(".svg")&&/<(?:script|foreignObject|iframe)|\bon\w+\s*=|(?:href|src)\s*=\s*["'](?:https?:|\/\/|javascript:)/i.test(b.toString("utf8")))throw Error("unsafe svg");
+ fs.writeFileSync(pub+"/"+task.name,b);assetRows.set(task.dest,{url:task.url,bytes:b.length,digest:hash(b),status:"PASS"});
+ }catch(e){assetRows.set(task.dest,{url:task.url,status:"HOLD",reason:e.message});}
+}
+function clean(n){if(typeof n==="string")return n;if(n.tag==="img"&&assetRows.get(n.attrs.src)?.status!=="PASS")return null;if(n.attrs.srcset){const parts=n.attrs.srcset.split(", ").filter(p=>assetRows.get(p.split(" ")[0])?.status==="PASS");if(parts.length)n.attrs.srcset=parts.join(", ");else delete n.attrs.srcset;}n.children=n.children.map(clean).filter(x=>x!==null);return n;}
+for(const p of Object.values(pages)){p.tree=p.tree.map(clean).filter(x=>x!==null);fs.writeFileSync(output+"/"+(p.route==="/"?"index":p.route.slice(1).replaceAll("/","__"))+".json",JSON.stringify(p));}
+const result={routes:counts,assets:[...assetRows.values()],cssFiles:cssFiles.length,cssDigest:hash(css.join("\n")),scope:"local sanitized production DOM fixtures; no executable upstream JS, checkout or original component-state claims"};
+fs.writeFileSync(root+"/v42-ui-evidence.json",JSON.stringify(result,null,2));
+console.log("V42_UI "+JSON.stringify({routes:counts.length,nodes:counts.reduce((n,x)=>n+x.nodes,0),svg:counts.reduce((n,x)=>n+x.svg,0),islands:counts.reduce((n,x)=>n+x.islands,0),details:counts.reduce((n,x)=>n+x.details,0),assetsPass:result.assets.filter(x=>x.status==="PASS").length,assetsHold:result.assets.filter(x=>x.status==="HOLD").length,cssFiles:cssFiles.length,root:counts.find(x=>x.route==="/")}));
+if(counts.length<21)throw Error("Incomplete route fixtures");

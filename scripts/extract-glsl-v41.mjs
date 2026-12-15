@@ -13,7 +13,7 @@ for(const [name,w] of Object.entries(wanted)){
  let text;function walk(n){if(ts.isStringLiteralLike(n)&&n.getStart(sf)===w.offset)text=n.text;ts.forEachChild(n,walk);}walk(sf);
  assert.equal(typeof text,"string");assert.equal(hash(text),w.literal);
  const runtime=fs.readFileSync(captureDir+"/"+name+".glsl","utf8");assert.equal(hash(runtime),w.runtime);
- const candidates=[["identity",text],["trim",text.trim()],["slice-1",text.slice(1,-1)],["crlf-normalize",text.replace(/\r\n/g,"\n")],["remove-cr",text.replace(/\r/g,"")]];
+ const candidates=[["identity",text],["trim",text.trim()],["slice-1",text.slice(1,-1)],["crlf-normalize",text.replace(/\r\n/g,"\n")],["remove-cr",text.replace(/\r/g,"")],["precision-upgrade",text.replace("precision mediump","precision highp")]];
  const matched=candidates.filter(([,v])=>hash(v)===w.runtime);
  let i=0,j=0;const edits=[];while(i<text.length||j<runtime.length){if(i<text.length&&j<runtime.length&&text[i]===runtime[j]){i++;j++;continue;}if(edits.length>=32)break;let found=false;for(let d=1;d<=8&&!found;d++){if(text.slice(i+d,i+d+16)===runtime.slice(j,j+16)){edits.push({offset:i,runtimeOffset:j,delete:[...text.slice(i,i+d)].map(c=>c.charCodeAt(0))});i+=d;found=true;}else if(text.slice(i,i+16)===runtime.slice(j+d,j+d+16)){edits.push({offset:i,runtimeOffset:j,insert:[...runtime.slice(j,j+d)].map(c=>c.charCodeAt(0))});j+=d;found=true;}}if(!found){edits.push({offset:i,runtimeOffset:j,replace:[text.charCodeAt(i),runtime.charCodeAt(j)]});i++;j++;}}result.push({name,offset:w.offset,literalLength:text.length,literalDigest:hash(text),matched:matched.map(([name])=>name),runtimeDigest:w.runtime,edits,completeComparison:i===text.length&&j===runtime.length});
  if(matched.length)pair[name]=matched[0][1];
