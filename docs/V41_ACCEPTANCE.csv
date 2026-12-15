@@ -2,16 +2,16 @@ gate,status,evidence
 V41-01 V4 CSS color,PASS,49478986847 19/19
 V41-02 V4 paper compile replay,PASS,49478986847 two exact digests 25 uniforms 1 attribute
 V41-03 HeroMark runtime source,PASS,49478986847 original stack
-V41-04 direct GLSL source and trace,PENDING,49480703965 shader job
-V41-05 Loupe helper contracts,PENDING,digest locked oracle added
-V41-06 Picker waypoint math,PENDING,oracle uses controlled easing dependency
-V41-07 Lenis math,PENDING,clamp and expo oracle
-V41-08 Shapes wall geometry,PENDING,oracle added
+V41-04 direct GLSL source and trace,PARTIAL,49480703965 exact runtime source and static literals found; literal transform pending
+V41-05 Loupe helper contracts,PASS,49481288133 96/96 controlled helper comparisons
+V41-06 Picker waypoint math,PASS,49481288133 54/54 with controlled easing; exact GSAP easing separate
+V41-07 Lenis math,PASS,49481288133 14/14 clamp and exponential helper comparisons
+V41-08 Shapes wall geometry,PASS,49481288133 6/6 integer geometry comparisons; full simulation HOLD
 V41-09 full Matter simulation,HOLD,wall geometry only
 V41-10 complete Picker and Loupe,HOLD,isolated helpers only
 V41-11 GSAP timelines,HOLD,option records only
 V41-12 complete Lenis,HOLD,math and observed multipliers only
-V41-13 complete shader rendering,HOLD,uniform and texture trace pending
+V41-13 complete shader rendering,HOLD,original 3 profiles and 171 texture API observations; no texture pixel or lifecycle parity
 V41-14 full page audit,PASS,49480703965 16 full-page pairs; mismatch 41.53 to 94.36 percent
 V41-15 selected typography,PASS,49480954286 88 checks across 8 local profiles compared with V4 observed values
 V41-16 full visual parity,HOLD,preview not original content
@@ -19,3 +19,5 @@ V41-17 deployment,NOT_RUN,not authorized
 
 V41-18 expanded module audit,PASS,49481169399 14 new verified modules plus 21 baseline and 24 island records
 V41-19 exact Hero and Lenis math,PENDING,digest locked timeline and easing oracle added
+V41-20 latest implementation CI,PENDING,49481533096 running at inspection
+V41-21 original uniform readback,PENDING,independent replay script added

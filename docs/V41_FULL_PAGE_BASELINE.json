@@ -1,0 +1,338 @@
+[
+  {
+    "route": "/",
+    "profile": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "original": {
+      "width": 1440,
+      "height": 6404
+    },
+    "local": {
+      "width": 1440,
+      "height": 2021
+    },
+    "overlapPixels": 2910240,
+    "changed": 376387,
+    "uncovered": 6311520,
+    "total": 9221760,
+    "ratio": 0.7252310838711916
+  },
+  {
+    "route": "/docs/getting-started",
+    "profile": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "original": {
+      "width": 1440,
+      "height": 2387
+    },
+    "local": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlapPixels": 1296000,
+    "changed": 85656,
+    "uncovered": 2141280,
+    "total": 3437280,
+    "ratio": 0.6478773914257785
+  },
+  {
+    "route": "/changelog",
+    "profile": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "original": {
+      "width": 1440,
+      "height": 8573
+    },
+    "local": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlapPixels": 1296000,
+    "changed": 69537,
+    "uncovered": 11049120,
+    "total": 12345120,
+    "ratio": 0.9006519985224931
+  },
+  {
+    "route": "/support",
+    "profile": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "original": {
+      "width": 1440,
+      "height": 1569
+    },
+    "local": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlapPixels": 1296000,
+    "changed": 63295,
+    "uncovered": 963360,
+    "total": 2259360,
+    "ratio": 0.4544008037674386
+  },
+  {
+    "route": "/",
+    "profile": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "original": {
+      "width": 768,
+      "height": 9596
+    },
+    "local": {
+      "width": 768,
+      "height": 2562
+    },
+    "overlapPixels": 1967616,
+    "changed": 359487,
+    "uncovered": 5402112,
+    "total": 7369728,
+    "ratio": 0.7817926251823677
+  },
+  {
+    "route": "/docs/getting-started",
+    "profile": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "original": {
+      "width": 768,
+      "height": 2459
+    },
+    "local": {
+      "width": 768,
+      "height": 1024
+    },
+    "overlapPixels": 786432,
+    "changed": 94945,
+    "uncovered": 1102080,
+    "total": 1888512,
+    "ratio": 0.6338455884844788
+  },
+  {
+    "route": "/changelog",
+    "profile": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "original": {
+      "width": 768,
+      "height": 8601
+    },
+    "local": {
+      "width": 768,
+      "height": 1024
+    },
+    "overlapPixels": 786432,
+    "changed": 71719,
+    "uncovered": 5819136,
+    "total": 6605568,
+    "ratio": 0.8918014317618106
+  },
+  {
+    "route": "/support",
+    "profile": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "original": {
+      "width": 768,
+      "height": 1597
+    },
+    "local": {
+      "width": 768,
+      "height": 1024
+    },
+    "overlapPixels": 786432,
+    "changed": 69361,
+    "uncovered": 440064,
+    "total": 1226496,
+    "ratio": 0.41534990737841787
+  },
+  {
+    "route": "/",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    },
+    "original": {
+      "width": 390,
+      "height": 12312
+    },
+    "local": {
+      "width": 390,
+      "height": 3536
+    },
+    "overlapPixels": 1379040,
+    "changed": 264937,
+    "uncovered": 3422640,
+    "total": 4801680,
+    "ratio": 0.7679764165875277
+  },
+  {
+    "route": "/docs/getting-started",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    },
+    "original": {
+      "width": 390,
+      "height": 2942
+    },
+    "local": {
+      "width": 390,
+      "height": 844
+    },
+    "overlapPixels": 329160,
+    "changed": 55799,
+    "uncovered": 818220,
+    "total": 1147380,
+    "ratio": 0.7617519914936638
+  },
+  {
+    "route": "/changelog",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    },
+    "original": {
+      "width": 390,
+      "height": 12701
+    },
+    "local": {
+      "width": 390,
+      "height": 844
+    },
+    "overlapPixels": 329160,
+    "changed": 49646,
+    "uncovered": 4624230,
+    "total": 4953390,
+    "ratio": 0.9435711704509437
+  },
+  {
+    "route": "/support",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    },
+    "original": {
+      "width": 390,
+      "height": 1973
+    },
+    "local": {
+      "width": 390,
+      "height": 844
+    },
+    "overlapPixels": 329160,
+    "changed": 48824,
+    "uncovered": 440310,
+    "total": 769470,
+    "ratio": 0.6356765046070671
+  },
+  {
+    "route": "/",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    "original": {
+      "width": 390,
+      "height": 12312
+    },
+    "local": {
+      "width": 390,
+      "height": 3536
+    },
+    "overlapPixels": 1379040,
+    "changed": 252861,
+    "uncovered": 3422640,
+    "total": 4801680,
+    "ratio": 0.7654614634877793
+  },
+  {
+    "route": "/docs/getting-started",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    "original": {
+      "width": 390,
+      "height": 2942
+    },
+    "local": {
+      "width": 390,
+      "height": 844
+    },
+    "overlapPixels": 329160,
+    "changed": 56129,
+    "uncovered": 818220,
+    "total": 1147380,
+    "ratio": 0.7620396032700587
+  },
+  {
+    "route": "/changelog",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    "original": {
+      "width": 390,
+      "height": 12701
+    },
+    "local": {
+      "width": 390,
+      "height": 844
+    },
+    "overlapPixels": 329160,
+    "changed": 49883,
+    "uncovered": 4624230,
+    "total": 4953390,
+    "ratio": 0.9436190164715478
+  },
+  {
+    "route": "/support",
+    "profile": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    "original": {
+      "width": 390,
+      "height": 1973
+    },
+    "local": {
+      "width": 390,
+      "height": 844
+    },
+    "overlapPixels": 329160,
+    "changed": 48982,
+    "uncovered": 440310,
+    "total": 769470,
+    "ratio": 0.6358818407475275
+  }
+]
