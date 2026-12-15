@@ -28,11 +28,36 @@ function styleValue(value){
  const out={};for(const decl of value.split(";")){const i=decl.indexOf(":");if(i<1)continue;const k=decl.slice(0,i).trim(),v=decl.slice(i+1).trim();if(!/^(?:--[\w-]+|width|height|aspect-ratio|top|left|right|bottom|transform|opacity|color|background-color|grid-column|grid-row|padding|margin|font-size|line-height|display|position|border-radius|z-index)$/.test(k)||!v||v.length>180||/[<>{}]|url\s*\(|expression|@import|javascript:/i.test(v))continue;
  out[k]=v;}return out;
 }
+// Decode only Astro's ordinary JSON values and arrays, not arbitrary serialized types.
+function decodeAstro(value,depth=0){
+ if(depth>20)throw Error("prop depth");
+ if(Array.isArray(value)){const [tag,payload]=value;if(value.length!==2)throw Error("unsupported tuple");if(tag===1&&Array.isArray(payload))return payload.map(x=>decodeAstro(x,depth+1));if(tag===0){if(payload===null||["string","number","boolean"].includes(typeof payload))return payload;if(payload&&typeof payload==="object"&&!Array.isArray(payload))return Object.fromEntries(Object.entries(payload).map(([k,v])=>[k,decodeAstro(v,depth+1)]));}throw Error("unsupported prop type");}
+ if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,decodeAstro(v,depth+1)]));
+ if(value===null||["string","number","boolean"].includes(typeof value))return value;throw Error("unsupported prop");
+}
+function islandData(attrs,base){
+ const filename=(attrs["component-url"]||"").split("/").pop()||"",name=filename.split(".")[0];const island={name,client:attrs.client||null,props:null};
+ if(!["DocsSelect","BuyGroup","PriceMark"].includes(name))return island;
+ try{
+ const decoded=decodeAstro(JSON.parse(attrs.props||"{}"));
+ if(name==="DocsSelect"){
+  if(!Array.isArray(decoded.groups))throw Error("groups");const groups=decoded.groups.map(g=>({section:String(g.section).slice(0,100),pages:(Array.isArray(g.pages)?g.pages:[]).flatMap(p=>{const href=typeof p.href==="string"?link(p.href,base):null;return href&&href.startsWith("/docs/")&&typeof p.title==="string"?[{href,title:p.title.slice(0,200)}]:[]})})).filter(g=>g.pages.length);
+  const current=link(String(decoded.current),base);if(!current||!groups.some(g=>g.pages.some(p=>p.href===current)))throw Error("current route");
+  island.props={groups,current};
+ }else{
+  if(!Array.isArray(decoded.tiers))throw Error("tiers");const tiers=decoded.tiers.filter(t=>Number.isInteger(t.macs)&&t.macs>0&&t.macs<1000&&Number.isFinite(t.price)&&t.price>=0).map(t=>({macs:t.macs,price:t.price}));
+  if(!tiers.length||!tiers.some(t=>t.macs===decoded.initial))throw Error("initial tier");
+  island.props={tiers,initial:decoded.initial};
+ }
+ }catch(e){island.error=e.message;}
+ return island;
+}
+
 function convert(n,base,metrics){
  if(n.type==="text")return n.data;
  if(n.type!=="tag"&&n.type!=="script"&&n.type!=="style")return null;
  const tag=n.name;if(drop.has(tag))return null;
- if(tag==="astro-island"||tag==="astro-slot"||tag==="astro-static-slot"){metrics.islands+=Number(tag==="astro-island");return {tag:"fragment",attrs:{},children:(n.children||[]).map(c=>convert(c,base,metrics)).filter(c=>c!==null)};}
+ if(tag==="astro-island"||tag==="astro-slot"||tag==="astro-static-slot"){metrics.islands+=Number(tag==="astro-island");return {tag:tag==="astro-island"?"island":"fragment",attrs:{},...(tag==="astro-island"?{island:islandData(n.attribs||{},base)}:{}),children:(n.children||[]).map(c=>convert(c,base,metrics)).filter(c=>c!==null)};}
  if(!tags.has(tag))return {tag:"fragment",attrs:{},children:(n.children||[]).map(c=>convert(c,base,metrics)).filter(c=>c!==null)};
  const attrs={};
  for(const [rawKey,v] of Object.entries(n.attribs||{})){const k=rawKey.toLowerCase();if(v.length>24000||/^on/i.test(k))continue;
@@ -76,7 +101,9 @@ for(const task of assetTasks.values()){
 }
 function clean(n){if(typeof n==="string")return n;if(n.tag==="img"&&assetRows.get(n.attrs.src)?.status!=="PASS")return null;if(n.attrs.srcset){const parts=n.attrs.srcset.split(", ").filter(p=>assetRows.get(p.split(" ")[0])?.status==="PASS");if(parts.length)n.attrs.srcset=parts.join(", ");else delete n.attrs.srcset;}n.children=n.children.map(clean).filter(x=>x!==null);return n;}
 for(const p of Object.values(pages)){p.tree=p.tree.map(clean).filter(x=>x!==null);fs.writeFileSync(output+"/"+(p.route==="/"?"index":p.route.slice(1).replaceAll("/","__"))+".json",JSON.stringify(p));}
-const result={routes:counts,assets:[...assetRows.values()],cssFiles:cssFiles.length,cssDigest:hash(css.join("\n")),scope:"local sanitized production DOM fixtures; no executable upstream JS, checkout or original component-state claims"};
+const islandSummary=[];function inspect(n,route){if(typeof n==="string")return;if(n.island)islandSummary.push({route,name:n.island.name,client:n.island.client,validated:!!n.island.props,error:n.island.error||null});n.children.forEach(c=>inspect(c,route));}for(const p of Object.values(pages))p.tree.forEach(n=>inspect(n,p.route));
+const result={islandSummary,routes:counts,assets:[...assetRows.values()],cssFiles:cssFiles.length,cssDigest:hash(css.join("\n")),scope:"local sanitized production DOM fixtures; no executable upstream JS, checkout or original component-state claims"};
 fs.writeFileSync(root+"/v42-ui-evidence.json",JSON.stringify(result,null,2));
+console.log("V42_ISLAND_PROPS "+JSON.stringify(islandSummary));
 console.log("V42_UI "+JSON.stringify({routes:counts.length,nodes:counts.reduce((n,x)=>n+x.nodes,0),svg:counts.reduce((n,x)=>n+x.svg,0),islands:counts.reduce((n,x)=>n+x.islands,0),details:counts.reduce((n,x)=>n+x.details,0),assetsPass:result.assets.filter(x=>x.status==="PASS").length,assetsHold:result.assets.filter(x=>x.status==="HOLD").length,cssFiles:cssFiles.length,root:counts.find(x=>x.route==="/")}));
 if(counts.length<21)throw Error("Incomplete route fixtures");

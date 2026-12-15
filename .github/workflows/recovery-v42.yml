@@ -85,6 +85,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
           node scripts/smoke-routes.mjs
           node scripts/ui-runtime-v42.mjs
+          node scripts/island-runtime-v42.mjs
           node scripts/full-visual-v41.mjs
       - uses: actions/upload-artifact@v4
         if: always()

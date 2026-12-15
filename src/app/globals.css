@@ -39,3 +39,5 @@ button,summary{cursor:pointer}button{padding:6px 10px;border:1px solid var(--pre
 main:has([data-hero]) h1{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.75px}main:has([data-hero]) h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:normal}
 
 }
+
+.recovered-select-trigger:focus-within{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
