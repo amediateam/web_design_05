@@ -1,0 +1,42 @@
+{
+  "status": "observed_original_only",
+  "vertex": {
+    "length": 5032,
+    "sha256": "43b19ec60a37cafe3925046c9646eb03ec8d896f48fd68c895da03666f295dc6",
+    "uniforms": [
+      "u_resolution",
+      "u_pixelRatio",
+      "u_imageAspectRatio",
+      "u_originX",
+      "u_originY",
+      "u_worldWidth",
+      "u_worldHeight",
+      "u_fit",
+      "u_scale",
+      "u_rotation",
+      "u_offsetX",
+      "u_offsetY"
+    ]
+  },
+  "fragment": {
+    "length": 11667,
+    "sha256": "9a1564ef9568cf581d41a69d791870c8d70f573603ceb8103fb7314d4d5438f7",
+    "uniforms": [
+      "u_image",
+      "u_resolution",
+      "u_time",
+      "u_colorBack",
+      "u_colorTint",
+      "u_softness",
+      "u_repetition",
+      "u_shiftRed",
+      "u_shiftBlue",
+      "u_distortion",
+      "u_contour",
+      "u_angle",
+      "u_shape",
+      "u_isImage"
+    ]
+  },
+  "evidence": "49478404559 original runtime, 2 compile successes, 1 link success; full image/uniform timeline rendering HOLD"
+}

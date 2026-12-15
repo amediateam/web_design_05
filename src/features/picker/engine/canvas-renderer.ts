@@ -1,5 +1,6 @@
 // Synthetic gradient for local testing; no claim of original shape geometry or palette.
-import {hslToRgb,rgbToHex,type Rgb} from "./color-math";
+import {hslToRgb,type Rgb} from "./color-math";
+import {shapeRgbToHex} from "./original-color";
 import {pixelPoint,type Point} from "./geometry";
 export function previewColor(point:Point):Rgb{return hslToRgb([point.x*360,0.8,0.9-point.y*0.7]);}
 export function renderPreview(ctx:CanvasRenderingContext2D,width:number,height:number){
@@ -13,5 +14,5 @@ export function renderPreview(ctx:CanvasRenderingContext2D,width:number,height:n
 export function samplePixel(ctx:CanvasRenderingContext2D,p:Point):{rgb:Rgb;hex:string}|null{
  const pixel=pixelPoint(p,ctx.canvas.width,ctx.canvas.height);if(!pixel)return null;
  const d=ctx.getImageData(pixel.x,pixel.y,1,1).data;
- const rgb:Rgb=[d[0],d[1],d[2]];return {rgb,hex:rgbToHex(rgb)};
+ const rgb:Rgb=[d[0],d[1],d[2]];return {rgb,hex:shapeRgbToHex({r:rgb[0],g:rgb[1],b:rgb[2]})};
 }
