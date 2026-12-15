@@ -1,4 +1,15 @@
 import ColorPreview from "@/components/color-preview";
+import FeatureGrid from "@/features/landing/feature-grid";
+import Faq from "@/features/faq/faq";
 import {origin} from "@/config/routes";
-// TODO: inferred from build — independent neutral placeholder; original visuals and interactions not recovered.
-export default function Home(){return <><p className="eyebrow">Recovery workspace · V1</p><h1>Color tool web preview</h1><p>This is a migration scaffold, not the native app or a recovered production page.</p><ColorPreview/><section><h2>Observed feature areas</h2><p>Color formats, palettes, scales, history, contrast and Figma integration.</p><a href={origin}>View original website</a></section></>;}
+// Topology based on observed root landmarks; content and geometry remain HOLD.
+export default function Home(){return <>
+<p className="eyebrow">Recovery workspace · V2 · independent preview</p>
+<section data-hero className="recovery-section hero-preview two-column"><div><h1>Color tool web preview</h1><p>Migration scaffold, not the recovered native application or production design.</p><a href={origin}>Original website</a></div><div data-scene><ColorPreview/></div></section>
+<FeatureGrid/>
+<section id="figma" className="recovery-section"><h2>Figma integration</h2><div className="figma-grid">{["Color workflow","Palette workflow","Design workflow"].map(name=><article key={name}><h3>{name}</h3><p>Original demonstration pending.</p></article>)}</div></section>
+<section id="details" className="recovery-section"><h2>Details</h2><p>Original content pending.</p></section>
+<section id="pricing" className="recovery-section two-column"><h2>Pricing</h2><p>Checkout and commercial terms are not implemented. <a href={origin+"#pricing"}>Current information on original site</a>.</p></section>
+<Faq/>
+<section id="closing" className="recovery-section"><h2>Recovery preview</h2><p>Original scene and animation pending.</p></section>
+</>;}

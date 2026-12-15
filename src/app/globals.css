@@ -2,3 +2,20 @@
 :root{font-family:system-ui,sans-serif;color:#242329;background:#f7f6f4}body{margin:0}header,footer,main{max-width:900px;margin:auto;padding:24px}header,footer,nav{display:flex;gap:16px;flex-wrap:wrap}header{justify-content:space-between}main{min-height:65vh}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:20px 0}h2{font-size:1.4rem;font-weight:600}section{border:1px solid #dad6df;border-radius:16px;padding:24px;margin:24px 0}a{text-decoration:underline;text-underline-offset:3px}.swatch{height:100px;border-radius:12px;margin:12px 0}.eyebrow{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}input{vertical-align:middle}a:focus-visible,input:focus-visible{outline:3px solid #7058a0;outline-offset:4px}
 
 .docs-layout{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:32px}.docs-layout nav{display:flex;flex-direction:column;align-items:flex-start}@media(max-width:640px){.docs-layout{grid-template-columns:1fr}.docs-layout nav{flex-direction:row}}
+
+/* Independent preview tokens, not recovered original stylesheet. */
+:root{--preview-bg:#f7f6f4;--preview-fg:#242329;--preview-border:#dad6df;--preview-card:#fff;color:var(--preview-fg);background:var(--preview-bg)}
+:root.dark{--preview-bg:#181818;--preview-fg:#f2f2f2;--preview-border:#505050;--preview-card:#242424}
+section{border-color:var(--preview-border)}
+button,summary{cursor:pointer}button{padding:6px 10px;border:1px solid var(--preview-border);border-radius:8px}button:focus-visible,summary:focus-visible{outline:3px solid #7058a0;outline-offset:4px}
+.recovery-section{margin:0;border-radius:0;padding:24px;border-bottom:0}
+.two-column{display:grid;grid-template-columns:1fr;gap:24px}
+.hero-preview{min-height: min(70svh,650px);align-items:center}
+.feature-grid,.figma-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--preview-border);border-color:var(--preview-border)}
+.feature-grid{padding:0;border-radius:0;margin:0}
+.feature-grid article,.figma-grid article{background:var(--preview-card);padding:24px;min-width:0}
+.figma-grid{margin-top:16px}
+[data-faq]{border-bottom:1px solid var(--preview-border);padding:12px 0}
+.faq-body{overflow:hidden}.faq-body>p{margin:12px 0}
+@media(min-width:640px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.feature-grid,.figma-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.two-column{grid-template-columns:repeat(2,minmax(0,1fr))}}

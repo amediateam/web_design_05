@@ -29,6 +29,7 @@ jobs:
             .recovery/bundle-ast.json
             .recovery/v2-*.json
           if-no-files-found: error
+          include-hidden-files: true
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -40,8 +41,17 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
       - name: All route smoke
         run: |
           npm run start -- --port 3000 > /tmp/dabbit-next.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
           node scripts/smoke-routes.mjs
+          node scripts/runtime-v2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2-runtime
+          path: .recovery/runtime-v2.json
+          if-no-files-found: warn
+          include-hidden-files: true
