@@ -105,12 +105,20 @@ const shapeRow=report.resources.find(r=>r.status===200&&r.final_url?.endsWith("/
 let shapePalette=null;
 if(shapeRow&&shapeRow.sha256==="ef446eb7f13c97f235e7d2b6499f1224737ee26161fbd165fb6f17b59f0e9ea7"){
  const sf=ts.createSourceFile("shapes.js",raw(shapeRow).toString("utf8"),ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
- const arrays={};
- for(const stmt of sf.statements)if(ts.isVariableStatement(stmt))for(const d of stmt.declarationList.declarations){
-  if(d.getStart(sf)>85227||!ts.isIdentifier(d.name)||!["l","u"].includes(d.name.text)||!d.initializer||!ts.isArrayLiteralExpression(d.initializer))continue;
-  const values=d.initializer.elements.map(x=>ts.isStringLiteralLike(x)?x.text:ts.isNumericLiteral(x)?x.text:null);
-  if(values.every(x=>x!==null&&/^[a-z0-9-]+$/i.test(x)))arrays[d.name.text]=values;
+ const arrays={},diagnostics=[];
+ function literals(n){
+  if(ts.isArrayLiteralExpression(n))return n.elements.map(x=>ts.isStringLiteralLike(x)?x.text:ts.isNumericLiteral(x)?x.text:null);
+  if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text==="split"&&ts.isStringLiteralLike(n.expression.expression)&&n.arguments.length===1&&ts.isStringLiteralLike(n.arguments[0]))return n.expression.expression.text.split(n.arguments[0].text);
+  return null;
  }
+ function walk(n){
+  if(ts.isVariableDeclaration(n)&&n.getStart(sf)>83730&&n.getStart(sf)<85227&&ts.isIdentifier(n.name)&&["l","u"].includes(n.name.text)&&n.initializer){
+   diagnostics.push({name:n.name.text,offset:n.getStart(sf),source:n.initializer.getText(sf).slice(0,240)});
+   const values=literals(n.initializer);if(values?.length&&values.every(x=>x!==null&&/^[a-z0-9-]+$/i.test(x)))arrays[n.name.text]=values;
+  }
+  ts.forEachChild(n,walk);
+ }
+ walk(sf);console.log("V42_PALETTE_AST "+JSON.stringify({diagnostics,near:sf.text.slice(85150,85227)}));
  if(arrays.l?.length&&arrays.u?.length)shapePalette={families:arrays.l,levels:arrays.u};
 }
 if(pages["/"])pages["/"].shapePalette=shapePalette;

@@ -41,7 +41,7 @@ export function createRecoveredMatterScene(options:SceneOptions){
   if(callbacks.mousewheel){canvas.removeEventListener("wheel",callbacks.mousewheel);canvas.removeEventListener("mousewheel",callbacks.mousewheel);canvas.removeEventListener("DOMMouseScroll",callbacks.mousewheel);}
   constraint=Matter.MouseConstraint.create(engine,{mouse,constraint:{stiffness:.2,damping:.1,render:{visible:false}}});
   Matter.Composite.add(engine.world,constraint);
-  Matter.Events.on(constraint,"startdrag",event=>{Matter.Sleeping.set(event.body,false);const shape=shapes.find(s=>s.body===event.body);if(shape)options.onPick?.(shape.color);});
+  Matter.Events.on(constraint,"startdrag",event=>{const body=(event as typeof event&{body:Matter.Body}).body;if(!body)return;Matter.Sleeping.set(body,false);const shape=shapes.find(s=>s.body===body);if(shape)options.onPick?.(shape.color);});
  }
  function tick(time:number){if(disposed)return;next=updateSceneBodies(engine,shapes,cfg(),time,last,next);last=time;draw();frame=requestAnimationFrame(tick);}
  function start(){if(frame===null&&!disposed){last=performance.now();frame=requestAnimationFrame(tick);}}
@@ -52,6 +52,6 @@ export function createRecoveredMatterScene(options:SceneOptions){
  if(options.autostart)start();
  return {start,stop,colorAt:pick,dispose(){if(disposed)return;disposed=true;stop();observer.disconnect();canvas.removeEventListener("pointerdown",onPointer);
   if(mouse){const cb=mouse as unknown as Record<string,EventListener>;for(const [event,key] of [["mousemove","mousemove"],["mousedown","mousedown"],["mouseup","mouseup"],["wheel","mousewheel"],["mousewheel","mousewheel"],["DOMMouseScroll","mousewheel"],["touchmove","mousemove"],["touchstart","mousedown"],["touchend","mouseup"]])if(cb[key])canvas.removeEventListener(event,cb[key]);Matter.Mouse.clearSourceEvents(mouse);}
-  if(constraint)Matter.Events.off(constraint);Matter.Events.off(engine);Matter.Composite.clear(engine.world,false,true);Matter.Engine.clear(engine);shapes=[];delete canvas.dataset.recoveredShapes;delete canvas.dataset.recoveredMax;
+  if(constraint)Matter.Events.off(constraint,"startdrag");Matter.Events.off(engine,"beforeUpdate");Matter.Composite.clear(engine.world,false,true);Matter.Engine.clear(engine);shapes=[];delete canvas.dataset.recoveredShapes;delete canvas.dataset.recoveredMax;
  }};
 }
