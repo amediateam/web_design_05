@@ -4,7 +4,7 @@ import Faq from "@/features/faq/faq";
 import {origin} from "@/config/routes";
 // Topology based on observed root landmarks; content and geometry remain HOLD.
 export default function Home(){return <>
-<p className="eyebrow">Recovery workspace · V2 · independent preview</p>
+<p className="eyebrow">Recovery workspace · V3 · independent preview</p>
 <section data-hero className="recovery-section hero-preview two-column"><div><h1>Color tool web preview</h1><p>Migration scaffold, not the recovered native application or production design.</p><a href={origin}>Original website</a></div><div data-scene><ColorPreview/></div></section>
 <FeatureGrid/>
 <section id="figma" className="recovery-section"><h2>Figma integration</h2><div className="figma-grid">{["Color workflow","Palette workflow","Design workflow"].map(name=><article key={name}><h3>{name}</h3><p>Original demonstration pending.</p></article>)}</div></section>

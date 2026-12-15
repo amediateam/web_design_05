@@ -41,6 +41,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - run: npm test
       - run: npm run build
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
@@ -50,6 +51,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
           node scripts/smoke-routes.mjs
           node scripts/runtime-v2.mjs
+          node scripts/runtime-v3.mjs
           node scripts/probe-original-v3.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -58,5 +60,6 @@ jobs:
           path: |
             .recovery/runtime-v2.json
             .recovery/v3-original.json
+            .recovery/v3-local.json
           if-no-files-found: warn
           include-hidden-files: true

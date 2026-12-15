@@ -19,3 +19,11 @@ button,summary{cursor:pointer}button{padding:6px 10px;border:1px solid var(--pre
 .faq-body{overflow:hidden}.faq-body>p{margin:12px 0}
 @media(min-width:640px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.feature-grid,.figma-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.two-column{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+:root:not(.light):not(.dark){color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not(.light):not(.dark){--preview-bg:#181818;--preview-fg:#f2f2f2;--preview-border:#505050;--preview-card:#242424}}
+.picker-canvas-wrap{position:relative;overflow:hidden;border-radius:10px}
+[data-recovery-picker]{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
+[data-recovery-picker]:focus-visible{outline:3px solid #7058a0;outline-offset:-3px}
+.picker-loupe{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:30px;height:30px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px black}
+.picker-preview{min-width:0}.picker-preview p{margin:6px 0}

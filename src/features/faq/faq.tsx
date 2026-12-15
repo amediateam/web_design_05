@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef} from "react";
 import type {MouseEvent,ReactNode} from "react";
+import {faqTiming} from "@/features/animation/faq-timing";
 // Evidence: native summary, data-faq/body, reduced motion and .4/.3/.35s durations.
 // Independent Web Animations adapter. GSAP easing, ordering and exact interruption
 // semantics are not yet recovered.
@@ -23,8 +24,8 @@ export function FaqItem({question,children}:{question:string;children:ReactNode}
   if(open)d.open=true;
   closing.current=!open;
   const to=open?b.scrollHeight:0;
-  const h=b.animate([{height:height+"px"},{height:to+"px"}],{duration:open?400:350,easing:"ease",fill:"both"});
-  const alpha=b.animate([{opacity},{opacity:open?"1":"0"}],{duration:open?400:300,easing:"ease",fill:"both"});
+  const h=b.animate([{height:height+"px"},{height:to+"px"}],{duration:open?faqTiming.openHeight:faqTiming.closeHeight,easing:"ease",fill:"both"});
+  const alpha=b.animate([{opacity},{opacity:open?"1":"0"}],{duration:open?faqTiming.openOpacity:faqTiming.closeOpacity,easing:"ease",fill:"both"});
   running.current=[h,alpha];
   Promise.allSettled([h.finished,alpha.finished]).then(()=>{
     if(generation.current!==id)return;
