@@ -1,21 +1,34 @@
-name: Recovery V1 evidence and build
+name: Recovery V2 evidence and build
 on:
   push:
     branches: [recovery/production-audit]
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
 jobs:
-  discovery:
+  evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/discover.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: python3 scripts/discover.py --save-raw
+      - run: node scripts/analyze-bundles.mjs
+      - run: node scripts/deep-recovery.mjs
+      - run: python3 scripts/verify-media.py
       - uses: actions/upload-artifact@v4
         with:
-          name: production-evidence
-          path: .recovery/report.json
+          name: v2-evidence
+          path: |
+            .recovery/report.json
+            .recovery/bundle-ast.json
+            .recovery/v2-*.json
+          if-no-files-found: error
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -24,25 +37,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Official CLI reference
-        run: |
-          npx --yes create-next-app@latest "$RUNNER_TEMP/dabbit-reference" --ts --tailwind --app --src-dir --use-npm --yes --skip-install --disable-git
-          cat "$RUNNER_TEMP/dabbit-reference/package.json"
       - run: npm install --no-audit --no-fund
-      - name: Public bundle AST inventory
-        run: |
-          python3 scripts/discover.py --save-raw
-          node scripts/analyze-bundles.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bundle-ast-evidence
-          path: .recovery/bundle-ast.json
-          if-no-files-found: error
       - run: npm run build
       - run: npm run typecheck
-      - name: Route smoke
+      - name: All route smoke
         run: |
           npm run start -- --port 3000 > /tmp/dabbit-next.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
-          for path in / /docs/getting-started /changelog /support; do curl -fsS "http://localhost:3000$path" >/dev/null || exit 1; done
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/not-a-real-route)" = 404
+          node scripts/smoke-routes.mjs
