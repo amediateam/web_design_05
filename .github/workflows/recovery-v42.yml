@@ -21,6 +21,8 @@ jobs:
       - run: node scripts/expanded-ast-v42.mjs
       - run: node scripts/deep-recovery.mjs
       - run: node scripts/component-contract-v42.mjs
+      - run: node scripts/scene-setup-v42.mjs
+      - run: npx tsx scripts/matter-oracle-v42.ts
       - run: node scripts/scope-v3.mjs
       - run: npx tsx scripts/engine-oracle-v41.ts
       - run: npx tsx scripts/motion-oracle-v41.ts
@@ -35,6 +37,7 @@ jobs:
             .recovery/v3-*.json
             .recovery/v41-*.json
             .recovery/v42-components.json
+            .recovery/v42-matter-oracle.json
           include-hidden-files: true
   shader:
     runs-on: ubuntu-latest
