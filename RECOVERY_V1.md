@@ -17,3 +17,6 @@ Run scripts/discover.py against public same-origin URLs; check response headers,
 - No public deployment, no secret harvesting, no license bypass.
 ## Mapping (proposed, not extracted)
 Landing -> src/app/page.tsx; layout -> src/components/site-shell.tsx; documentation routes -> src/app/docs/[slug]/page.tsx; public information routes -> src/app/[slug]/page.tsx; route inventory -> src/config/routes.ts; preview interaction -> src/components/color-preview.tsx, src/hooks/use-color-preview.ts, src/lib/colors.ts. API/services and original state remain HOLD. 
+
+## Evidence update (supersedes initial observations where applicable)
+See docs/CI_BASELINE.md and docs/PRODUCTION_MODULE_MAP.csv. Actual raw HTTP acquisition via GitHub Actions succeeded: 74 URLs, 48 HTTP 200, 22 adjacent map requests 404, 21 JS files, 1 CSS file, zero valid external maps. Astro markers confirmed by asset names. Baseline build and typecheck PASS for 8eb29c3. Original behavior, exact code reconstruction and visual parity remain HOLD. The module inventory lists observed chunks, not claimed original source boundaries. Later branch changes require retest.

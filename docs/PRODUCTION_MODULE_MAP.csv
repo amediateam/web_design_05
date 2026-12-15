@@ -1,0 +1,23 @@
+id,url,bytes,http_status,adjacent_map_status,role_candidate,target_candidate,implementation_status
+MOD001,https://dabbit.app/_astro/page.CZpLv-iH.js,47,200,404,page bootstrap,src/app/page.tsx,HOLD
+MOD002,https://dabbit.app/_astro/PickerStill.astro_astro_type_script_index_0_lang.Bjo3QkVq.js,45598,200,404,picker demonstration,src/features/picker/picker-scene.tsx,HOLD
+MOD003,https://dabbit.app/_astro/HeroScene.astro_astro_type_script_index_0_lang.dHMyCrFe.js,343,200,404,hero animation,src/features/hero/hero-scene.tsx,HOLD
+MOD004,https://dabbit.app/_astro/Hero.astro_astro_type_script_index_0_lang.BVUmKWvb.js,692,200,404,hero section,src/features/hero/hero.tsx,HOLD
+MOD005,https://dabbit.app/_astro/PadScene.astro_astro_type_script_index_0_lang.5MdJbZKl.js,383,200,404,pad animation,src/features/picker/pad-scene.tsx,HOLD
+MOD006,https://dabbit.app/_astro/Pricing.astro_astro_type_script_index_0_lang.Dwbo3pMm.js,988,200,404,pricing selection,src/features/pricing/pricing.tsx,HOLD
+MOD007,https://dabbit.app/_astro/Faq.astro_astro_type_script_index_0_lang.Dj_BNw-5.js,843,200,404,FAQ,src/features/faq/faq.tsx,HOLD
+MOD008,https://dabbit.app/_astro/Closing.astro_astro_type_script_index_0_lang.CarneXed.js,277,200,404,closing section,src/features/landing/closing.tsx,HOLD
+MOD009,https://dabbit.app/_astro/SaleBar.astro_astro_type_script_index_0_lang.CKnovnLt.js,521,200,404,promotion bar,src/features/pricing/sale-bar.tsx,HOLD
+MOD010,https://dabbit.app/_astro/ThemeToggle.astro_astro_type_script_index_0_lang.deQKXed1.js,970,200,404,theme control,src/features/theme/theme-toggle.tsx,HOLD
+MOD011,https://dabbit.app/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DbK8XTRY.js,18815,200,404,layout client script,src/components/site-shell.tsx,HOLD
+MOD012,https://dabbit.app/_astro/ClientRouter.astro_astro_type_script_index_0_lang.Cp37rleL.js,13983,200,404,Astro router,Next App Router / transition adapter if needed,HOLD
+MOD013,https://dabbit.app/_astro/prefetch.Dr31lufI.js,2496,200,404,prefetch,Next Link / router,HOLD
+MOD014,https://dabbit.app/_astro/gsap.BHS3Flg1.js,69549,200,404,animation library,package dependency after version verification,HOLD
+MOD015,https://dabbit.app/_astro/loupe.CdOvyzUI.js,6713,200,404,loupe,src/features/picker/loupe.ts,HOLD
+MOD016,https://dabbit.app/_astro/pick.9yD0TVrX.js,323,200,404,pick helper,src/features/picker/pick.ts,HOLD
+MOD017,https://dabbit.app/_astro/shapes.m0J_HT41.js,89131,200,404,shape data or engine,src/features/picker/shapes.ts,HOLD
+MOD018,https://dabbit.app/_astro/sale.WCW98Wa_.js,220,200,404,sale config or helper,src/config/sale.ts,HOLD
+MOD019,https://dabbit.app/_astro/site.1VGVp2_s.js,1491,200,404,site config or helper,src/config/site.ts,HOLD
+MOD020,https://dabbit.app/_astro/sounds.79a_uDuZ.js,21683,200,404,sound module,src/services/sounds.ts,HOLD
+MOD021,https://dabbit.app/_astro/rolldown-runtime.WkwZ5CU-.js,599,200,404,build runtime,replace with Next bundler,HOLD
+MOD022,https://dabbit.app/_astro/BaseLayout.CUBYzGq3.css,81148,200,404,site stylesheet,src/app/globals.css + CSS modules,HOLD
