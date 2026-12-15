@@ -1,0 +1,39 @@
+name: Recovery V1 evidence and build
+on:
+  push:
+    branches: [recovery/production-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/discover.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-evidence
+          path: .recovery/report.json
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Official CLI reference
+        run: |
+          npx --yes create-next-app@latest "$RUNNER_TEMP/dabbit-reference" --ts --tailwind --app --src-dir --use-npm --yes --skip-install --disable-git
+          cat "$RUNNER_TEMP/dabbit-reference/package.json"
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Route smoke
+        run: |
+          npm run start -- --port 3000 > /tmp/dabbit-next.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
+          for path in / /docs/getting-started /changelog /support; do curl -fsS "http://localhost:3000$path" >/dev/null || exit 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/not-a-real-route)" = 404
