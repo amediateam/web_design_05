@@ -1,0 +1,43 @@
+{
+  "source": "49480703965 shader trace",
+  "initial": {
+    "u_colorBack": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "u_colorTint": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "u_contour": 0.35,
+    "u_distortion": 0.06,
+    "u_softness": 0.12,
+    "u_repetition": 2,
+    "u_shiftRed": 0.25,
+    "u_shiftBlue": 0.25,
+    "u_angle": 70,
+    "u_isImage": 1,
+    "u_shape": 3,
+    "u_fit": 1,
+    "u_scale": 1,
+    "u_rotation": 0,
+    "u_offsetX": 0,
+    "u_offsetY": 0,
+    "u_originX": 0.5,
+    "u_originY": 0.5,
+    "u_worldWidth": 0,
+    "u_worldHeight": 0,
+    "u_image": 0,
+    "u_imageAspectRatio": 1
+  },
+  "dynamic": [
+    "u_time",
+    "u_resolution",
+    "u_pixelRatio"
+  ],
+  "limitations": "initial u_imageAspectRatio=1; actual texture and later parameter updates not inferred"
+}
