@@ -25,6 +25,7 @@ jobs:
       - run: node scripts/contract-v3.mjs
       - run: npx tsx scripts/pick-oracle-v3.ts
       - run: node scripts/static-v4.mjs
+      - run: node scripts/inline-shaders-v4.mjs
       - run: npx tsx scripts/shapes-oracle-v4.ts
       - uses: actions/upload-artifact@v4
         with:
@@ -58,6 +59,7 @@ jobs:
           node scripts/runtime-v2.mjs
           node scripts/runtime-v3.mjs
           node scripts/probe-original-v3.mjs
+          node scripts/css-color-oracle-v4.mjs
           node scripts/visual-v4.mjs
       - uses: actions/upload-artifact@v4
         if: always()
