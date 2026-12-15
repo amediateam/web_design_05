@@ -1,4 +1,4 @@
-name: Recovery V2 evidence and build
+name: Recovery V3 engines and evidence
 on:
   push:
     branches: [recovery/production-audit]
@@ -21,13 +21,15 @@ jobs:
       - run: node scripts/analyze-bundles.mjs
       - run: node scripts/deep-recovery.mjs
       - run: python3 scripts/verify-media.py
+      - run: node scripts/scope-v3.mjs
       - uses: actions/upload-artifact@v4
         with:
-          name: v2-evidence
+          name: v3-evidence
           path: |
             .recovery/report.json
             .recovery/bundle-ast.json
             .recovery/v2-*.json
+            .recovery/v3-*.json
           if-no-files-found: error
           include-hidden-files: true
   build:
@@ -48,10 +50,13 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
           node scripts/smoke-routes.mjs
           node scripts/runtime-v2.mjs
+          node scripts/probe-original-v3.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v2-runtime
-          path: .recovery/runtime-v2.json
+          name: v3-runtime
+          path: |
+            .recovery/runtime-v2.json
+            .recovery/v3-original.json
           if-no-files-found: warn
           include-hidden-files: true
