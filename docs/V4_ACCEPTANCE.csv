@@ -1,0 +1,15 @@
+gate,status,evidence
+V4-01 V3 baseline,PASS,49477479092 and 49477696927
+V4-02 Pick DOM oracle,PASS,8/8 V3 original comparisons
+V4-03 digest locks,PASS,49478404559 five core chunk locks
+V4-04 static engine inventory,PASS,9 modules 262 Math calls 9 GPU calls 13 timeline records
+V4-05 recovered CSS declarations,PARTIAL,10 theme values typography and radius tokens migrated
+V4-06 shape boundary oracle,PENDING,60 cases added
+V4-07 shape RGB oracle,PENDING,512 cases added
+V4-08 CSS color and palette parity,HOLD,browser oracle not yet measured
+V4-09 full Shapes physics,HOLD,boundary only
+V4-10 PickerStill and Loupe,HOLD,not proven
+V4-11 Paper Shader and WebGL,HOLD,runtime audit pending
+V4-12 GSAP and Lenis,HOLD,version candidates and partial options only
+V4-13 visual parity,HOLD,viewport pixel diff pending no full parity
+V4-14 deployment,NOT_RUN,not authorized

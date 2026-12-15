@@ -1,0 +1,34 @@
+/* Exact selected declarations observed in BaseLayout.CUBYzGq3.css; not full stylesheet. */
+:root,.light {
+ --background:oklch(98.3% .0017 67.8);
+ --foreground:oklch(12.1% .004 245.473);
+ --muted-foreground:oklch(52.9% .008 286.133);
+ --muted:oklch(95.2% .003 84.559);
+ --border:oklch(92.3% .005 78.297);
+}
+.dark {
+ --background:oklch(19.2% .004 286.018);
+ --foreground:oklch(96.5% .002 67.802);
+ --muted-foreground:oklch(68% .008 286.133);
+ --muted:oklch(24.5% .004 286.018);
+ --border:oklch(29% .005 286.018);
+}
+@media(prefers-color-scheme:dark){
+ :root:not(.light){
+ --background:oklch(19.2% .004 286.018);
+ --foreground:oklch(96.5% .002 67.802);
+ --muted-foreground:oklch(68% .008 286.133);
+ --muted:oklch(24.5% .004 286.018);
+ --border:oklch(29% .005 286.018);
+ }
+}
+:root{
+ --recovered-font-sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",sans-serif;
+ --recovered-font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+ --recovered-radius-sm:.25rem;
+ --recovered-radius-md:.375rem;
+ --recovered-radius-lg:.5rem;
+ --recovered-radius-xl:.75rem;
+ --recovered-radius-2xl:1rem;
+ --recovered-radius-3xl:1.5rem;
+}
